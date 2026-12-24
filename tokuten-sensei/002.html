@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>セミナー前の準備チェックシート</title>
+<style>
+:root{--c:#E08A95;--t:#fcf3f4;--t2:#f6dcdf;--ink:#1f2328;--sub:#5b6168;--line:#e3e5e8}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:#f6f7f8;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif;line-height:1.85;-webkit-text-size-adjust:100%}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 48px}
+.top{background:linear-gradient(135deg,var(--t),#fff);border:1px solid var(--t2);border-radius:18px;padding:22px 20px;margin:0 0 18px}
+.kk{display:inline-block;background:var(--c);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:2px 12px;margin:0 0 8px}
+.top h1{font-size:24px;line-height:1.45;margin:0}
+.hook{font-weight:800;color:var(--c);margin:6px 0 0}
+.scope{font-size:14px;color:var(--sub);margin:6px 0 0}
+.benefit{margin:10px 0 0;font-weight:700}
+.card{background:#fff;border-radius:16px;box-shadow:0 1px 10px rgba(0,0,0,.05);padding:22px 20px}
+h2{font-size:21px;line-height:1.45;margin:28px 0 10px;padding:0 0 6px;border-bottom:3px solid var(--t2)}
+h3{font-size:18px;margin:22px 0 8px}h4,h5{font-size:16px;margin:18px 0 6px}
+p{margin:10px 0}.card>:first-child{margin-top:0}
+.lst{padding-left:1.4em;margin:8px 0}.lst li{margin:4px 0}
+.ck{list-style:none;margin-left:-1.4em}.ck label{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer}
+.ck input{width:20px;height:20px;flex:0 0 20px;margin:4px 0 0;accent-color:var(--c)}
+.ck label.on{border-color:var(--c);background:var(--t)}
+.ckcount{pointer-events:none;position:sticky;bottom:10px;background:var(--c);color:#fff;font-weight:800;border-radius:999px;padding:8px 16px;text-align:center;margin:16px auto 0;max-width:280px}
+.copybox{position:relative;margin:12px 0}.copybox pre{background:#1f2328;color:#f4f4f4;border-radius:12px;padding:46px 14px 14px;white-space:pre-wrap;word-break:break-word;font-size:14px;line-height:1.7;margin:0;max-height:520px;overflow:auto}
+.cp{position:absolute;top:8px;right:8px;background:var(--c);color:#fff;border:0;border-radius:8px;padding:5px 12px;font-weight:700;cursor:pointer;font-family:inherit}
+code{background:var(--t);border-radius:4px;padding:1px 4px;font-size:.92em}
+blockquote{margin:12px 0;padding:10px 14px;border-left:5px solid var(--c);background:var(--t);border-radius:0 10px 10px 0}
+.tbl{overflow-x:auto;margin:12px 0}.sheet td{min-width:110px;height:44px;background:#fffdfb}.sheet td:focus{outline:2px solid var(--c);outline-offset:-2px}.sheet-note{font-size:13px;color:var(--sub)}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:var(--t)}
+figure{margin:14px 0}img{max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}figcaption{font-size:13px;color:var(--sub)}
+hr{border:0;border-top:1px dashed var(--line);margin:22px 0}
+.btn{display:block;width:100%;max-width:360px;margin:16px auto 0;background:var(--c);color:#fff;border:0;border-radius:12px;padding:12px 16px;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit;text-align:center;text-decoration:none}
+.slides{display:grid;gap:18px}
+.slide{background:#fff;border-radius:14px;box-shadow:0 1px 10px rgba(0,0,0,.07);aspect-ratio:16/9;display:flex;border-top:8px solid var(--c)}
+.sl-in{padding:22px 26px;width:100%}.slide h2{border:0;margin:0 0 10px;padding:0;font-size:22px}
+.sl-n,.sl-k{margin:0;font-size:13px;font-weight:800;color:var(--c)}
+.slide.cover{background:linear-gradient(135deg,var(--t),#fff);align-items:center}.slide.cover h2{font-size:28px}
+.back{display:inline-block;margin:0 0 12px;color:var(--sub);font-size:14px;text-decoration:none}
+.foot{text-align:center;font-size:12px;color:var(--sub);margin:24px 0 0}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.it{display:block;background:#fff;border-radius:14px;box-shadow:0 1px 8px rgba(0,0,0,.06);padding:16px;color:inherit;text-decoration:none;border:2px solid transparent}
+.it:hover{border-color:var(--c)}.it .no{font-size:12px;font-weight:800;color:var(--c)}.it .fm{float:right;font-size:12px;background:var(--t);border-radius:999px;padding:0 10px}
+.it h3{margin:6px 0 4px;font-size:17px;line-height:1.5}.it p{margin:4px 0;font-size:13px;color:var(--sub)}
+.it.soon{opacity:.55}
+.scene{font-size:19px;margin:26px 0 12px}
+@media (max-width:639px){.slide{aspect-ratio:auto;min-height:200px}.sl-in{padding:18px}.slide h2{font-size:20px}.slide.cover h2{font-size:24px}}
+@media (min-width:640px){.top h1{font-size:28px}.card{padding:30px 34px}.slide h2{font-size:26px}}
+@media print{@page{margin:10mm}body{background:#fff}.wrap{max-width:none;padding:0}.back,.btn,.cp,.ckcount,.sheet-note{display:none}.slide{break-after:page;break-inside:avoid;box-shadow:none;border:1px solid #ccc;aspect-ratio:16/9}.card{box-shadow:none}.copybox pre{max-height:none;overflow:visible}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Great+Vibes&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700&display=swap"><style>
+:root{--pink:#e08a95;--pink-deep:#bd5567;--pink-soft:#fbeef0;--gold:#c9a077;--gold-soft:#fbf3e9;--cream:#fdf9f7;--ink:#40353a;--ink-soft:#7a6e72;--line:#f1e2e4;
+--serif:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;--sans:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;
+--en:"Marcellus",serif;--script:"Great Vibes",cursive;--shadow2:0 8px 28px rgba(190,130,140,.14)}
+.th-header{position:relative;background:linear-gradient(120deg,#fbe1e6,#f3e6f8 35%,#e3f0fa 65%,#fdeef0 100%)}
+.th-header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(224,138,149,.18)}
+.th-wrap{max-width:1040px;margin:0 auto;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.th-logo{display:flex;flex-direction:column;line-height:1.1;color:var(--ink);text-decoration:none}
+.th-logo .en{font-family:var(--en);font-size:21px;letter-spacing:.06em;-webkit-text-stroke:.4px currentColor}
+.th-logo .jp{font-size:11px;color:var(--ink-soft);letter-spacing:.12em;margin-top:4px}
+.th-pill{background:linear-gradient(90deg,#e9a1ab,var(--pink));color:#fff;padding:9px 18px;border-radius:999px;box-shadow:var(--shadow2);font-weight:700;font-size:12px;text-decoration:none;white-space:nowrap}
+.th-foot{background:#4a3d41;color:#e4d7da;padding:34px 20px 30px;font-size:12px;text-align:center;margin-top:56px}
+.th-foot .en{font-family:var(--en);font-size:18px;letter-spacing:.06em;display:block;color:#fff}
+.th-foot a{color:#e4d7da}.th-foot p{margin:8px 0 0}
+@media (max-width:639px){.th-logo .en{font-size:17px}.th-pill{padding:8px 14px}}
+@media print{.th-header,.th-foot{display:none}}
+
+body{background:var(--cream);color:var(--ink);font-family:var(--sans);font-weight:500}
+.top{background:linear-gradient(135deg,#fbe1e6,#fdf6f1);border:0;box-shadow:var(--shadow2)}
+.top h1,h2,h3,.slide h2{font-family:var(--serif);letter-spacing:.04em}
+h2{border-bottom:0;padding:0}h2::after{content:"";display:block;width:46px;height:2px;margin-top:8px;background:linear-gradient(90deg,var(--pink),var(--gold));border-radius:2px}
+.slide h2::after{display:none}
+.card{box-shadow:var(--shadow2)}.hook{color:var(--pink-deep)}.back{color:var(--pink-deep);font-weight:700}
+.btn,.cp,.kk,.ckcount{background:linear-gradient(90deg,#e9a1ab,var(--pink))}
+.foot{display:none}
+</style></head>
+<body><header class="th-header"><div class="th-wrap"><a class="th-logo" href="./"><span class="en">Chiho's Present</span><span class="jp">公式LINEのプレゼント（先生向け）</span></a><a class="th-pill" href="./">プレゼントの一覧</a></div></header>
+<div class="wrap">
+<a class="back" href="index.html">← 特典の一覧へ</a>
+<header class="top"><span class="kk">特典 No.2・チェックシート</span><h1>セミナー前の準備チェックシート</h1><p class="hook">【「忘れてた」で空席を出さない】</p><p class="scope">2週間前の告知 / 前日・当日のリマインド / Zoomのリンクと特典の渡し方 / 終わった後のお礼</p><p class="benefit">セミナーの前日に慌てず、来てほしい人に当日来てもらえる</p></header>
+<main class="card"><p>申し込みは入っていたのに、当日の参加が少ない。あとで聞くと「忘れてた」と言われる。<br>これは先生の内容のせいではなく、<strong>思い出してもらう回数が足りていない</strong>ことが多いと思います。<br>次のセミナーの前に、当てはまる所にチェックを入れてみてください。</p>
+<h3>2週間前の告知</h3>
+<p>申し込みの前に、日にちを覚えてもらう段階です。</p>
+<ul class="lst"><li class="ck"><label><input type="checkbox"><span>セミナーの日時・テーマ・誰向けかを、1つの投稿や配信で言い切っている</span></label></li><li class="ck"><label><input type="checkbox"><span>申し込みの方法（LINEで送る言葉・フォームなど）が、1つにしぼられている</span></label></li><li class="ck"><label><input type="checkbox"><span>告知を1回で終わらせず、1週間前にもう一度出す予定がある</span></label></li></ul>
+<h3>前日・当日のリマインド</h3>
+<p>申し込んだ人に、当日来てもらうための段階です。</p>
+<ul class="lst"><li class="ck"><label><input type="checkbox"><span>前日の夜に、日時と参加の方法を送っている</span></label></li><li class="ck"><label><input type="checkbox"><span>当日の朝に、もう一度短く送っている</span></label></li><li class="ck"><label><input type="checkbox"><span>始まる1時間前と5分前にも、ひとこと送る形を決めている</span></label></li><li class="ck"><label><input type="checkbox"><span>リマインドを、ひとりずつ手で送らずに、まとめて送れる形になっている</span></label></li></ul>
+<h3>Zoomのリンクと特典の渡し方</h3>
+<p>当日あわてないための段階です。</p>
+<ul class="lst"><li class="ck"><label><input type="checkbox"><span>Zoomのリンクを、前日までにリマインドの文に入れている</span></label></li><li class="ck"><label><input type="checkbox"><span>参加特典を渡す場所（URLや受け取り方）が、前もって決まっている</span></label></li><li class="ck"><label><input type="checkbox"><span>特典を「ひとりずつ送る」形になっていない</span></label></li></ul>
+<h3>終わった後のお礼</h3>
+<p>次につなげる段階です。</p>
+<ul class="lst"><li class="ck"><label><input type="checkbox"><span>終わった当日のうちに、お礼の配信を送っている</span></label></li><li class="ck"><label><input type="checkbox"><span>お礼の配信に、アンケートや感想を書く場所を入れている</span></label></li><li class="ck"><label><input type="checkbox"><span>来られなかった人にも、ひとこと送っている</span></label></li><li class="ck"><label><input type="checkbox"><span>次の案内（個別相談・講座など）を、お礼のあとに1回だけ送る予定がある</span></label></li></ul>
+<h3>チェックの数で見る目安</h3>
+<ul class="lst"><li><strong>12個以上</strong>：準備の形ができています。当日の内容に集中してください</li><li><strong>7〜11個</strong>：チェックがつかなかった所のうち、リマインドの項目から1つ足してみてください。参加の数がいちばん変わりやすい所です</li><li><strong>6個以下</strong>：先生ひとりで全部やるには、作業が多すぎるかもしれません。リマインドと特典の渡し方だけでも、人に任せる形を考えてみてください</li></ul>
+<h3>次の一歩</h3>
+<p>次のセミナーの日を決めたら、チェックがつかなかった項目を1つだけ選んで、カレンダーに「いつやるか」を書いてみてください。<br>告知・リマインド・特典の渡し方をまとめて任せたい時は、30分の無料相談で、今の流れを一緒に見られます。公式LINEで「相談希望」と送ってください。</p></main>
+<p class="foot">ちほ</p>
+</div>
+<script>
+document.querySelectorAll('.cp').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.t).textContent;var done=function(){b.textContent='コピーしました';setTimeout(function(){b.textContent='コピー'},1800)};
+ var fb=function(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();done()};
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,fb)}else{fb()}})});
+(function(){var cs=document.querySelectorAll('.ck input');if(!cs.length)return;var c=document.createElement('div');c.className='ckcount';document.querySelector('.card').appendChild(c);
+ var up=function(){var n=0;cs.forEach(function(x){x.parentNode.className=x.checked?'on':'';if(x.checked)n++});c.textContent=n+' / '+cs.length+' 個チェック'};cs.forEach(function(x){x.addEventListener('change',up)});up()})();
+(function(){var tb=document.querySelector('.sheet table');if(!tb)return;var cells=[].slice.call(tb.querySelectorAll('td'));var key='sheet:'+location.pathname;
+ try{var sv=JSON.parse(localStorage.getItem(key)||'null');if(Array.isArray(sv)&&sv.length===cells.length)cells.forEach(function(c,i){c.textContent=sv[i]})}catch(e){}
+ tb.addEventListener('input',function(){try{localStorage.setItem(key,JSON.stringify(cells.map(function(c){return c.innerText})))}catch(e){}})})();
+(function(){var b=document.getElementById('csvdl');if(!b)return;b.addEventListener('click',function(){var tb=document.querySelector('.sheet table');var q=function(x){return '"'+String(x).replace(/\r?\n/g,' ').replace(/"/g,'""')+'"'};
+ var t=[].slice.call(tb.rows).map(function(r){return [].slice.call(r.cells).map(function(c){return q(c.innerText.trim())}).join(',')}).join('\r\n');var bl=new Blob(['\ufeff'+t],{type:'text/csv;charset=utf-8'});var u=URL.createObjectURL(bl);var a=document.createElement('a');a.href=u;a.download=b.dataset.name||'表.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},3000)})})();
+</script>
+<footer class="th-foot"><span class="en">Chiho</span><p>公式LINE「ちほ」のプレゼントのページです</p></footer></body>
+</html>

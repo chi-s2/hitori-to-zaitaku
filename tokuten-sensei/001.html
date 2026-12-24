@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>先生の「毎月の裏方」棚卸し</title>
+<style>
+  :root{--pink:#E08A95;--pink-soft:#F6DDE0;--gold:#C9A077;--cream:#FBF6EE;--ink:#4A3F3A;--muted:#8C7F78;--line:#EADFD3;--white:#fff;--line-green:#06C755}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:"Hiragino Sans","Yu Gothic UI","Noto Sans JP",sans-serif;line-height:1.8}
+  .wrap{max-width:560px;margin:0 auto;padding:24px 18px 70px}
+  h1,h2,.mincho{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-weight:600;letter-spacing:.04em}
+  a.back{font-size:13px;color:var(--muted);text-decoration:none}
+  .eyebrow{font-size:12px;letter-spacing:.2em;color:var(--gold);margin-top:14px}
+  h1{font-size:24px;line-height:1.55;margin:6px 0 12px}
+  .hook{font-size:15px;color:var(--pink)}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:20px 18px;margin:16px 0}
+  .know{border-color:var(--gold)}
+  .know h2{font-size:16px;margin:0 0 8px;color:var(--gold)}
+  .know ul{margin:0;padding-left:1.2em;font-size:15px}
+  .meta{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+  .meta span{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 12px;color:var(--muted);background:var(--cream)}
+  h2.step{font-size:18px;margin:28px 0 4px}
+  .sub{font-size:13px;color:var(--muted);margin:0 0 6px}
+  .group{font-size:12px;letter-spacing:.15em;color:var(--gold);margin:18px 0 6px}
+  .task{background:var(--white);border:1px solid var(--line);border-radius:12px;margin:8px 0;transition:border-color .2s,background .2s}
+  .task.on{border-color:var(--pink);background:#FFF9FA}
+  .task label.main{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;cursor:pointer;font-size:15px}
+  .task input[type=checkbox]{width:20px;height:20px;accent-color:var(--pink);margin-top:3px;flex:none}
+  .hours{display:none;padding:0 14px 12px 46px;gap:6px;flex-wrap:wrap}
+  .task.on .hours{display:flex}
+  .hours .q{width:100%;font-size:12px;color:var(--muted)}
+  .hours button{border:1px solid var(--line);background:var(--white);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer;font-family:inherit;color:var(--ink)}
+  .hours button.sel{background:var(--pink);border-color:var(--pink);color:#fff}
+  textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;font-family:inherit;font-size:15px;min-height:70px;background:var(--white);color:var(--ink)}
+  .btn{display:block;width:100%;border:none;border-radius:999px;padding:15px;font-size:16px;text-align:center;text-decoration:none;background:var(--pink);color:#fff;cursor:pointer;font-family:inherit;letter-spacing:.06em;margin-top:12px}
+  .btn.line{background:var(--line-green)}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);font-size:14px;padding:11px}
+  .btn:disabled{opacity:.45;cursor:default}
+  .hidden{display:none}
+  .total{text-align:center;padding:6px 0}
+  .total .big{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:46px;line-height:1.1}
+  .total .small{font-size:13px;color:var(--muted)}
+  .prompt{background:var(--cream);border-radius:10px;padding:12px 14px;font-size:13px;white-space:pre-wrap;max-height:260px;overflow:auto;border:1px solid var(--line)}
+  ol.howto{padding-left:1.3em;font-size:14px;margin:8px 0}
+  .soudan h2{font-size:17px;margin:0 0 8px}
+  .soudan ol{padding-left:1.3em;font-size:15px;margin:6px 0 4px}
+  .note{font-size:12px;color:var(--muted)}
+  .foot{text-align:center;font-size:12px;color:var(--muted);margin-top:30px}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Great+Vibes&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700&display=swap"><style>
+:root{--pink:#e08a95;--pink-deep:#bd5567;--pink-soft:#fbeef0;--gold:#c9a077;--gold-soft:#fbf3e9;--cream:#fdf9f7;--ink:#40353a;--ink-soft:#7a6e72;--line:#f1e2e4;
+--serif:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;--sans:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;
+--en:"Marcellus",serif;--script:"Great Vibes",cursive;--shadow2:0 8px 28px rgba(190,130,140,.14)}
+.th-header{position:relative;background:linear-gradient(120deg,#fbe1e6,#f3e6f8 35%,#e3f0fa 65%,#fdeef0 100%)}
+.th-header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(224,138,149,.18)}
+.th-wrap{max-width:1040px;margin:0 auto;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.th-logo{display:flex;flex-direction:column;line-height:1.1;color:var(--ink);text-decoration:none}
+.th-logo .en{font-family:var(--en);font-size:21px;letter-spacing:.06em;-webkit-text-stroke:.4px currentColor}
+.th-logo .jp{font-size:11px;color:var(--ink-soft);letter-spacing:.12em;margin-top:4px}
+.th-pill{background:linear-gradient(90deg,#e9a1ab,var(--pink));color:#fff;padding:9px 18px;border-radius:999px;box-shadow:var(--shadow2);font-weight:700;font-size:12px;text-decoration:none;white-space:nowrap}
+.th-foot{background:#4a3d41;color:#e4d7da;padding:34px 20px 30px;font-size:12px;text-align:center;margin-top:56px}
+.th-foot .en{font-family:var(--en);font-size:18px;letter-spacing:.06em;display:block;color:#fff}
+.th-foot a{color:#e4d7da}.th-foot p{margin:8px 0 0}
+@media (max-width:639px){.th-logo .en{font-size:17px}.th-pill{padding:8px 14px}}
+@media print{.th-header,.th-foot{display:none}}
+
+body{background:var(--cream);color:var(--ink);font-family:var(--sans);font-weight:500}
+.top{background:linear-gradient(135deg,#fbe1e6,#fdf6f1);border:0;box-shadow:var(--shadow2)}
+.top h1,h2,h3,.slide h2{font-family:var(--serif);letter-spacing:.04em}
+h2{border-bottom:0;padding:0}h2::after{content:"";display:block;width:46px;height:2px;margin-top:8px;background:linear-gradient(90deg,var(--pink),var(--gold));border-radius:2px}
+.slide h2::after{display:none}
+.card{box-shadow:var(--shadow2)}.hook{color:var(--pink-deep)}.back{color:var(--pink-deep);font-weight:700}
+.btn,.cp,.kk,.ckcount{background:linear-gradient(90deg,#e9a1ab,var(--pink))}
+.foot{display:none}
+</style></head>
+<body><header class="th-header"><div class="th-wrap"><a class="th-logo" href="./"><span class="en">Chiho's Present</span><span class="jp">公式LINEのプレゼント（先生向け）</span></a><a class="th-pill" href="./">プレゼントの一覧</a></div></header>
+<div class="wrap">
+  <a class="back" href="index.html">← 特典の一覧へ</a>
+  <div class="eyebrow">登録特典 No.1</div>
+  <h1>先生の「毎月の裏方」棚卸し</h1>
+  <div class="hook">その作業、来月も先生がやりますか？</div>
+
+  <div class="card know">
+    <h2>これをやると分かること</h2>
+    <ul>
+      <li>毎月の裏方に、だいたい何時間かけているか</li>
+      <li>先生しかできない所と、人に任せられる所の分かれ目</li>
+      <li>最初に手放すと、いちばん時間が戻る作業</li>
+    </ul>
+    <div class="meta"><span>かかる時間：3分</span><span>書くことはありません（チェックだけ）</span></div>
+  </div>
+
+  <h2 class="step mincho">1. 毎月やっている作業にチェック</h2>
+  <p class="sub">先月をふり返って、くり返した作業を選んでください。選ぶと、月にかかる時間のめやすを聞きます。</p>
+  <div id="list"></div>
+
+  <h2 class="step mincho">2. いちばん困っていること（書かなくても大丈夫）</h2>
+  <textarea id="worry" placeholder="例：セミナーの前の週は、準備で夜まで終わらない"></textarea>
+
+  <button class="btn" id="makeBtn" disabled onclick="makeResult()">結果とプロンプトを作る</button>
+  <p class="note" style="text-align:center">入れた内容は、このページの中だけで使います。どこにも送られません。</p>
+
+  <div id="result" class="hidden">
+    <div class="card total">
+      <div class="small">チェックした作業 <b id="count"></b>個で、毎月だいたい</div>
+      <div class="big"><span id="hours"></span><span style="font-size:18px">時間</span></div>
+      <div class="small">1日8時間で数えると、約<b id="days"></b>日分です</div>
+    </div>
+
+    <div class="card">
+      <h2 class="mincho" style="font-size:17px;margin:0 0 6px">3. AIに分けてもらう</h2>
+      <p class="sub">チェックした内容から、AIに聞く文（プロンプト）を作りました。貼るだけで、「先生がやる所」と「任せる所」を分けて、手放す順番を出してくれます。</p>
+      <ol class="howto">
+        <li>下のボタンで、文をコピーします</li>
+        <li>ChatGPT（無料でも使えます）を開いて、入力欄に貼って送ります</li>
+        <li>AIから質問が来たら、思ったとおりに答えます</li>
+      </ol>
+      <div class="prompt" id="prompt"></div>
+      <button class="btn" onclick="copyPrompt(this)">プロンプトをコピーする</button>
+      <a class="btn ghost" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPTを開く</a>
+    </div>
+
+    <div class="card soudan">
+      <h2 class="mincho">30分の無料相談で分かること</h2>
+      <ol>
+        <li>先生の場合、最初に手放すとよい作業1つ</li>
+        <li>その作業を任せる時に、何を渡せばよいか</li>
+        <li>任せたあと、毎月どのくらい時間が戻りそうか</li>
+      </ol>
+      <p class="sub">この結果を公式LINEに送っていただくと、相談の前に目を通しておきます。AIに聞いた答えを貼って送っても大丈夫です。</p>
+      <button class="btn line" onclick="sendLine()">結果を公式LINEに送る（相談希望）</button>
+      <button class="btn ghost" onclick="copyLine(this)">送る文をコピーする</button>
+    </div>
+    <button class="btn ghost" onclick="window.scrollTo({top:0,behavior:'smooth'})">チェックを直す</button>
+  </div>
+
+  <div class="foot">ちほ</div>
+</div>
+<script>
+const TASKS = {
+  "動画": ["講座やセミナーの録画を切る・字幕を入れる","告知やお知らせの短い動画を作る","動画をYouTubeや会員ページに上げる"],
+  "配信": ["LINEやメルマガの文を書く","配信の予約をする","セミナーの前日・当日のお知らせを送る","申し込みやお問い合わせに返事をする"],
+  "資料": ["セミナーや講座のスライドを作る","受講生に渡すまとめ・資料を作る","申し込みページや案内の文を直す"],
+  "それ以外": ["SNSの投稿を作る","Zoomの予約とリンクを送る","特典やプレゼントを届ける","申し込みや売上の数をまとめる"]
+};
+const HOURS = [["1時間くらい",1],["2〜3時間",2.5],["4時間以上",5]];
+const state = {}; // task -> hours
+const $ = id => document.getElementById(id);
+let html = "";
+for (const [g, items] of Object.entries(TASKS)) {
+  html += `<div class="group">${g}</div>`;
+  items.forEach((t, i) => {
+    const id = g + i;
+    html += `<div class="task" id="t-${id}"><label class="main"><input type="checkbox" data-task="${t}" data-g="${g}" data-id="${id}"><span>${t}</span></label>
+      <div class="hours"><div class="q">月にかかる時間は？（だいたいで大丈夫）</div>${HOURS.map(([l,v],k)=>`<button type="button" data-id="${id}" data-v="${v}" class="${k===0?'sel':''}">${l}</button>`).join("")}</div></div>`;
+  });
+}
+$("list").innerHTML = html;
+document.querySelectorAll('#list input[type=checkbox]').forEach(cb => cb.addEventListener("change", () => {
+  const box = $("t-" + cb.dataset.id);
+  box.classList.toggle("on", cb.checked);
+  if (cb.checked) { const sel = box.querySelector(".hours .sel"); state[cb.dataset.id] = {g: cb.dataset.g, t: cb.dataset.task, h: +sel.dataset.v}; }
+  else delete state[cb.dataset.id];
+  $("makeBtn").disabled = Object.keys(state).length === 0;
+}));
+document.querySelectorAll('#list .hours button').forEach(b => b.addEventListener("click", () => {
+  b.parentNode.querySelectorAll("button").forEach(x => x.classList.remove("sel"));
+  b.classList.add("sel");
+  if (state[b.dataset.id]) state[b.dataset.id].h = +b.dataset.v;
+}));
+const label = h => HOURS.find(x => x[1] === h)[0];
+function makeResult() {
+  const items = Object.values(state);
+  const total = items.reduce((a, x) => a + x.h, 0);
+  $("count").textContent = items.length;
+  $("hours").textContent = (total % 1 ? total.toFixed(1) : total);
+  $("days").textContent = (total / 8).toFixed(1);
+  const worry = $("worry").value.trim();
+  const lines = items.map(x => `・【${x.g}】${x.t}（月に${label(x.h)}）`).join("\n");
+  $("prompt").textContent =
+`わたしは、ひとりで講座やセミナーをしている先生です。
+教えることに時間を使いたいので、毎月の裏方の作業を整理したいです。
+いま毎月やっている作業と、かかっている時間のめやすはこちらです。
+
+${lines}
+合計：毎月 約${$("hours").textContent}時間
+${worry ? "\nいちばん困っていること：" + worry + "\n" : ""}
+次の順番で、やさしい言葉で答えてください。
+1. それぞれの作業を「先生しかできない所」と「人に任せられる所」に分けてください。1つの作業の中で分かれる時は、どこで分かれるかも書いてください
+2. 任せると時間がいちばん戻る順に、3つ選んで理由を書いてください
+3. その3つを任せたら、毎月だいたい何時間戻りそうかを書いてください
+4. 今週ひとつだけ手放すなら、どれを、どんな手順で始めればよいかを書いてください
+分からない所があれば、答える前に、わたしに3つまで質問してください。`;
+  $("result").classList.remove("hidden");
+  $("result").scrollIntoView({behavior: "smooth"});
+}
+function lineText() {
+  const items = Object.values(state);
+  return `相談希望です。\n【毎月の裏方 棚卸しの結果】\n${items.map(x => "・" + x.t + "（" + label(x.h) + "）").join("\n")}\n合計：毎月 約${$("hours").textContent}時間` + ($("worry").value.trim() ? `\n困っていること：${$("worry").value.trim()}` : "");
+}
+function copyPrompt(btn) {
+  navigator.clipboard.writeText($("prompt").textContent).then(() => { btn.textContent = "コピーしました。ChatGPTに貼ってください"; setTimeout(() => btn.textContent = "プロンプトをコピーする", 2200); });
+}
+function copyLine(btn) {
+  navigator.clipboard.writeText(lineText()).then(() => { btn.textContent = "コピーしました。LINEに貼ってください"; setTimeout(() => btn.textContent = "送る文をコピーする", 2200); });
+}
+const LINE_ID = "@860bacgm";
+function sendLine() {
+  window.open("https://line.me/R/oaMessage/" + encodeURIComponent(LINE_ID) + "/?" + encodeURIComponent(lineText()), "_blank", "noopener");
+}
+</script>
+<footer class="th-foot"><span class="en">Chiho</span><p>公式LINE「ちほ」のプレゼントのページです</p></footer></body>
+</html>
