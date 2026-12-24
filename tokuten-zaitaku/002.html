@@ -1,53 +1,47 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>次も頼まれる 受けたあとのチェックシート</title>
 <style>
-:root{--c:#E08A95;--t:#fcf3f4;--t2:#f6dcdf;--ink:#1f2328;--sub:#5b6168;--line:#e3e5e8}
-*{box-sizing:border-box}html,body{margin:0}
-body{background:#f6f7f8;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif;line-height:1.85;-webkit-text-size-adjust:100%}
-.wrap{max-width:860px;margin:0 auto;padding:20px 16px 48px}
-.top{background:linear-gradient(135deg,var(--t),#fff);border:1px solid var(--t2);border-radius:18px;padding:22px 20px;margin:0 0 18px}
-.kk{display:inline-block;background:var(--c);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:2px 12px;margin:0 0 8px}
-.top h1{font-size:24px;line-height:1.45;margin:0}
-.hook{font-weight:800;color:var(--c);margin:6px 0 0}
-.scope{font-size:14px;color:var(--sub);margin:6px 0 0}
-.benefit{margin:10px 0 0;font-weight:700}
-.card{background:#fff;border-radius:16px;box-shadow:0 1px 10px rgba(0,0,0,.05);padding:22px 20px}
-h2{font-size:21px;line-height:1.45;margin:28px 0 10px;padding:0 0 6px;border-bottom:3px solid var(--t2)}
-h3{font-size:18px;margin:22px 0 8px}h4,h5{font-size:16px;margin:18px 0 6px}
-p{margin:10px 0}.card>:first-child{margin-top:0}
-.lst{padding-left:1.4em;margin:8px 0}.lst li{margin:4px 0}
-.ck{list-style:none;margin-left:-1.4em}.ck label{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer}
-.ck input{width:20px;height:20px;flex:0 0 20px;margin:4px 0 0;accent-color:var(--c)}
-.ck label.on{border-color:var(--c);background:var(--t)}
-.ckcount{pointer-events:none;position:sticky;bottom:10px;background:var(--c);color:#fff;font-weight:800;border-radius:999px;padding:8px 16px;text-align:center;margin:16px auto 0;max-width:280px}
-.copybox{position:relative;margin:12px 0}.copybox pre{background:#1f2328;color:#f4f4f4;border-radius:12px;padding:46px 14px 14px;white-space:pre-wrap;word-break:break-word;font-size:14px;line-height:1.7;margin:0;max-height:520px;overflow:auto}
-.cp{position:absolute;top:8px;right:8px;background:var(--c);color:#fff;border:0;border-radius:8px;padding:5px 12px;font-weight:700;cursor:pointer;font-family:inherit}
-code{background:var(--t);border-radius:4px;padding:1px 4px;font-size:.92em}
-blockquote{margin:12px 0;padding:10px 14px;border-left:5px solid var(--c);background:var(--t);border-radius:0 10px 10px 0}
-.tbl{overflow-x:auto;margin:12px 0}.sheet td{min-width:110px;height:44px;background:#fffdfb}.sheet td:focus{outline:2px solid var(--c);outline-offset:-2px}.sheet-note{font-size:13px;color:var(--sub)}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:var(--t)}
-figure{margin:14px 0}img{max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}figcaption{font-size:13px;color:var(--sub)}
-hr{border:0;border-top:1px dashed var(--line);margin:22px 0}
-.btn{display:block;width:100%;max-width:360px;margin:16px auto 0;background:var(--c);color:#fff;border:0;border-radius:12px;padding:12px 16px;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit;text-align:center;text-decoration:none}
-.slides{display:grid;gap:18px}
-.slide{background:#fff;border-radius:14px;box-shadow:0 1px 10px rgba(0,0,0,.07);aspect-ratio:16/9;display:flex;border-top:8px solid var(--c)}
-.sl-in{padding:22px 26px;width:100%}.slide h2{border:0;margin:0 0 10px;padding:0;font-size:22px}
-.sl-n,.sl-k{margin:0;font-size:13px;font-weight:800;color:var(--c)}
-.slide.cover{background:linear-gradient(135deg,var(--t),#fff);align-items:center}.slide.cover h2{font-size:28px}
-.back{display:inline-block;margin:0 0 12px;color:var(--sub);font-size:14px;text-decoration:none}
-.foot{text-align:center;font-size:12px;color:var(--sub);margin:24px 0 0}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
-.it{display:block;background:#fff;border-radius:14px;box-shadow:0 1px 8px rgba(0,0,0,.06);padding:16px;color:inherit;text-decoration:none;border:2px solid transparent}
-.it:hover{border-color:var(--c)}.it .no{font-size:12px;font-weight:800;color:var(--c)}.it .fm{float:right;font-size:12px;background:var(--t);border-radius:999px;padding:0 10px}
-.it h3{margin:6px 0 4px;font-size:17px;line-height:1.5}.it p{margin:4px 0;font-size:13px;color:var(--sub)}
-.it.soon{opacity:.55}
-.scene{font-size:19px;margin:26px 0 12px}
-@media (max-width:639px){.slide{aspect-ratio:auto;min-height:200px}.sl-in{padding:18px}.slide h2{font-size:20px}.slide.cover h2{font-size:24px}}
-@media (min-width:640px){.top h1{font-size:28px}.card{padding:30px 34px}.slide h2{font-size:26px}}
-@media print{@page{margin:10mm}body{background:#fff}.wrap{max-width:none;padding:0}.back,.btn,.cp,.ckcount,.sheet-note{display:none}.slide{break-after:page;break-inside:avoid;box-shadow:none;border:1px solid #ccc;aspect-ratio:16/9}.card{box-shadow:none}.copybox pre{max-height:none;overflow:visible}}
+  :root{--pink:#E08A95;--pink-soft:#F6DDE0;--gold:#C9A077;--cream:#FBF6EE;--ink:#4A3F3A;--muted:#8C7F78;--line:#EADFD3;--white:#fff;--line-green:#06C755}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:"Hiragino Sans","Yu Gothic UI","Noto Sans JP",sans-serif;line-height:1.8}
+  .wrap{max-width:560px;margin:0 auto;padding:24px 18px 70px}
+  h1,h2,.mincho{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-weight:600;letter-spacing:.04em}
+  a.back{font-size:13px;color:var(--muted);text-decoration:none}
+  .eyebrow{font-size:12px;letter-spacing:.2em;color:var(--gold);margin-top:14px}
+  h1{font-size:24px;line-height:1.55;margin:6px 0 12px}
+  .hook{font-size:15px;color:var(--pink)}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:20px 18px;margin:16px 0}
+  .know{border-color:var(--gold)}
+  .know h2{font-size:16px;margin:0 0 8px;color:var(--gold)}
+  .know ul{margin:0;padding-left:1.2em;font-size:15px}
+  .meta{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+  .meta span{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 12px;color:var(--muted);background:var(--cream)}
+  h2.step{font-size:18px;margin:28px 0 4px}
+  .sub{font-size:13px;color:var(--muted);margin:0 0 6px}
+  .group{font-size:12px;letter-spacing:.15em;color:var(--gold);margin:18px 0 6px}
+  .task{background:var(--white);border:1px solid var(--line);border-radius:12px;margin:8px 0;transition:border-color .2s,background .2s}
+  .task.on{border-color:var(--pink);background:#FFF9FA}
+  .task label.main{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;cursor:pointer;font-size:15px}
+  .task input[type=checkbox]{width:20px;height:20px;accent-color:var(--pink);margin-top:3px;flex:none}
+  input[type=text],textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;font-family:inherit;font-size:15px;background:var(--white);color:var(--ink)}
+  textarea{min-height:70px}
+  .btn{display:block;width:100%;border:none;border-radius:999px;padding:15px;font-size:16px;text-align:center;text-decoration:none;background:var(--pink);color:#fff;cursor:pointer;font-family:inherit;letter-spacing:.06em;margin-top:12px}
+  .btn.line{background:var(--line-green)}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);font-size:14px;padding:11px}
+  .hidden{display:none}
+  .total{text-align:center;padding:6px 0}
+  .total .big{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:46px;line-height:1.1}
+  .total .small{font-size:13px;color:var(--muted)}
+  .total .msg{font-size:15px;text-align:left;margin:12px 0 0}
+  .prompt{background:var(--cream);border-radius:10px;padding:12px 14px;font-size:13px;white-space:pre-wrap;max-height:260px;overflow:auto;border:1px solid var(--line)}
+  ol.howto{padding-left:1.3em;font-size:14px;margin:8px 0}
+  .soudan h2{font-size:17px;margin:0 0 8px}
+  .note{font-size:12px;color:var(--muted)}
+  .foot{text-align:center;font-size:12px;color:var(--muted);margin-top:30px}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Great+Vibes&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700&display=swap"><style>
 :root{--pink:#e08a95;--pink-deep:#bd5567;--pink-soft:#fbeef0;--gold:#c9a077;--gold-soft:#fbf3e9;--cream:#fdf9f7;--ink:#40353a;--ink-soft:#7a6e72;--line:#f1e2e4;
@@ -77,34 +71,146 @@ h2{border-bottom:0;padding:0}h2::after{content:"";display:block;width:46px;heigh
 </style></head>
 <body><header class="th-header"><div class="th-wrap"><a class="th-logo" href="./"><span class="en">Chiho's Present</span><span class="jp">公式LINEのプレゼント（在宅ワーク）</span></a><a class="th-pill" href="./">プレゼントの一覧</a></div></header>
 <div class="wrap">
-<a class="back" href="index.html">← 特典の一覧へ</a>
-<header class="top"><span class="kk">特典 No.2・チェックシート</span><h1>次も頼まれる 受けたあとのチェックシート</h1><p class="hook">【単発で終わる人と、次も頼まれる人の差】</p><p class="scope">受けた日の一言 / 途中の報告 / 期限の前の納品 / 終わった後の次の提案</p><p class="benefit">1回目の仕事のあとに「来月もお願いします」と言われやすくなる</p></header>
-<main class="card"><p>応募を続けて仕事を受けられるようになっても、1回きりで終わってしまうことがあります。<br>次も頼まれるかどうかは、作業の上手さより、<strong>受けてから終わるまでの間のやりとり</strong>で決まることが多いと思います。<br>仕事を1つ受けたら、このシートで自分の動きを見てみてください。</p>
-<h3>受けた日の一言</h3>
-<ul class="lst"><li class="ck"><label><input type="checkbox"><span>受けたその日に、お礼と「いつまでに何を出すか」を書いて送っている</span></label></li><li class="ck"><label><input type="checkbox"><span>分からない所を、作業を始める前にまとめて聞いている</span></label></li><li class="ck"><label><input type="checkbox"><span>連絡がつく時間帯を、相手に伝えている</span></label></li></ul>
-<h3>途中の報告</h3>
-<ul class="lst"><li class="ck"><label><input type="checkbox"><span>作業の途中で、聞かれる前に進み具合を一度伝えている</span></label></li><li class="ck"><label><input type="checkbox"><span>迷った所は、自分で決めてしまわずに「AとBどちらがよいですか」と聞いている</span></label></li><li class="ck"><label><input type="checkbox"><span>遅れそうな時は、分かった時点ですぐに伝えている</span></label></li></ul>
-<h3>期限の前の納品</h3>
-<ul class="lst"><li class="ck"><label><input type="checkbox"><span>期限の当日ではなく、前日までに出せるように動いている</span></label></li><li class="ck"><label><input type="checkbox"><span>出す前に、頼まれたことが全部入っているかを見直している</span></label></li><li class="ck"><label><input type="checkbox"><span>納品の時に、何をどこに置いたかを短く書き添えている</span></label></li><li class="ck"><label><input type="checkbox"><span>直しを頼まれた時に、嫌な顔をせずに「ありがとうございます」と受けている</span></label></li></ul>
-<h3>終わった後の次の提案</h3>
-<ul class="lst"><li class="ck"><label><input type="checkbox"><span>終わった時に、お礼と「またお手伝いできることがあれば」の一言を送っている</span></label></li><li class="ck"><label><input type="checkbox"><span>作業の中で気づいた「次にできそうなこと」を、1つだけ伝えている</span></label></li><li class="ck"><label><input type="checkbox"><span>相手が毎月くり返していそうな作業に、気づけている</span></label></li></ul>
-<h3>チェックの数で見る目安</h3>
-<ul class="lst"><li><strong>11個以上</strong>：次も頼まれやすい動きができています。終わった後の提案を、毎回1つ続けてみてください</li><li><strong>6〜10個</strong>：チェックがつかなかった中から、「受けた日の一言」と「途中の報告」を先に足してみてください。相手の安心がいちばん変わる所です</li><li><strong>5個以下</strong>：作業そのものより、やりとりの形を決めておくと楽になります。送る文をAIに作ってもらい、手元に置いておくのもおすすめです</li></ul>
-<h3>次の一歩</h3>
-<p>次に仕事を受けた時、受けた日の一言だけは必ず送ってみてください。文に迷ったら、AIに「仕事を受けた日に送るお礼と予定の文を作って」と頼むと、たたきが作れます。<br>在宅の裏方の仕事を、応募から「来月もお願いします」まで一緒に進めたい人は、30分の無料相談で今の状態を一緒に見られます。公式LINEで「相談希望」と送ってください。</p></main>
-<p class="foot">ちほ</p>
+  <a class="back" href="index.html">← 特典の一覧へ</a>
+  <div class="eyebrow">登録特典 No.2</div>
+  <h1>次も頼まれる 受けたあとのチェックシート</h1>
+  <div class="hook">単発で終わる人と、次も頼まれる人の差</div>
+
+  <div class="card know">
+    <h2>これをやると分かること</h2>
+    <ul>
+      <li>受けてから終わるまでのやりとりで、今できている所</li>
+      <li>先に足すと、相手の安心がいちばん変わる所</li>
+      <li>相手にそのまま送れる文（AIが作ります）</li>
+    </ul>
+    <div class="meta"><span>かかる時間：3分</span><span>チェックだけ</span></div>
+  </div>
+
+  <p class="sub" style="font-size:14px;color:var(--ink)">次も頼まれるかどうかは、作業の上手さより、受けてから終わるまでの間のやりとりで決まることが多いと思います。</p>
+
+  <h2 class="step mincho">1. できていることにチェック</h2>
+  <p class="sub">いちばん最近の仕事を思い出して、できていたことを選んでください。まだ仕事を受けていない人は、何もチェックせずに進んで大丈夫です。</p>
+  <div id="list"></div>
+
+  <h2 class="step mincho">2. 受けている仕事（書かなくても大丈夫）</h2>
+  <input type="text" id="job" placeholder="例：インスタの投稿の画像づくり">
+
+  <button class="btn" onclick="makeResult()">結果とAIに頼む文を作る</button>
+  <p class="note" style="text-align:center">入れた内容は、このページの中だけで使います。どこにも送られません。</p>
+
+  <div id="result" class="hidden">
+    <div class="card total">
+      <div class="small">できていること</div>
+      <div class="big"><span id="count"></span><span style="font-size:18px"> / 13個</span></div>
+      <p class="msg" id="msg"></p>
+    </div>
+
+    <div class="card">
+      <h2 class="mincho" style="font-size:17px;margin:0 0 6px">3. 送る文をAIに作ってもらう</h2>
+      <p class="sub">チェックがつかなかった所から、AIに頼む文（プロンプト）を作りました。貼るだけで、相手にそのまま送れる文のたたきが出てきます。</p>
+      <ol class="howto">
+        <li>下のボタンで、文をコピーします</li>
+        <li>ChatGPT（無料でも使えます）を開いて、入力欄に貼って送ります</li>
+        <li>AIから質問が来たら、思ったとおりに答えます</li>
+        <li>出てきた文は、自分の言葉に直してから送ります</li>
+      </ol>
+      <div class="prompt" id="prompt"></div>
+      <button class="btn" onclick="copyText(this,'prompt','プロンプトをコピーする','コピーしました。ChatGPTに貼ってください')">プロンプトをコピーする</button>
+      <a class="btn ghost" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPTを開く</a>
+    </div>
+
+    <div class="card soudan">
+      <h2 class="mincho">ひとりで進めにくい時は</h2>
+      <p class="sub" style="font-size:14px;color:var(--ink)">在宅の裏方の仕事を、応募から「来月もお願いします」まで一緒に進めたい人は、30分の無料相談で今の状態を一緒に見られます。この結果を公式LINEに送っていただくと、相談の前に目を通しておきます。</p>
+      <button class="btn line" onclick="sendLine()">結果を公式LINEに送る（相談希望）</button>
+      <button class="btn ghost" onclick="copyLine(this)">送る文をコピーする</button>
+    </div>
+    <button class="btn ghost" onclick="window.scrollTo({top:0,behavior:'smooth'})">チェックを直す</button>
+  </div>
+
+  <div class="foot">ちほ</div>
 </div>
 <script>
-document.querySelectorAll('.cp').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.t).textContent;var done=function(){b.textContent='コピーしました';setTimeout(function(){b.textContent='コピー'},1800)};
- var fb=function(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();done()};
- if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,fb)}else{fb()}})});
-(function(){var cs=document.querySelectorAll('.ck input');if(!cs.length)return;var c=document.createElement('div');c.className='ckcount';document.querySelector('.card').appendChild(c);
- var up=function(){var n=0;cs.forEach(function(x){x.parentNode.className=x.checked?'on':'';if(x.checked)n++});c.textContent=n+' / '+cs.length+' 個チェック'};cs.forEach(function(x){x.addEventListener('change',up)});up()})();
-(function(){var tb=document.querySelector('.sheet table');if(!tb)return;var cells=[].slice.call(tb.querySelectorAll('td'));var key='sheet:'+location.pathname;
- try{var sv=JSON.parse(localStorage.getItem(key)||'null');if(Array.isArray(sv)&&sv.length===cells.length)cells.forEach(function(c,i){c.textContent=sv[i]})}catch(e){}
- tb.addEventListener('input',function(){try{localStorage.setItem(key,JSON.stringify(cells.map(function(c){return c.innerText})))}catch(e){}})})();
-(function(){var b=document.getElementById('csvdl');if(!b)return;b.addEventListener('click',function(){var tb=document.querySelector('.sheet table');var q=function(x){return '"'+String(x).replace(/\r?\n/g,' ').replace(/"/g,'""')+'"'};
- var t=[].slice.call(tb.rows).map(function(r){return [].slice.call(r.cells).map(function(c){return q(c.innerText.trim())}).join(',')}).join('\r\n');var bl=new Blob(['\ufeff'+t],{type:'text/csv;charset=utf-8'});var u=URL.createObjectURL(bl);var a=document.createElement('a');a.href=u;a.download=b.dataset.name||'表.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},3000)})})();
+const ITEMS = {
+  "受けた日の一言": [
+    ["受けたその日に、お礼と「いつまでに何を出すか」を書いて送っている","受けたその日に、お礼と「いつまでに何を出すか」を書いて送る"],
+    ["分からない所を、作業を始める前にまとめて聞いている","分からない所を、作業を始める前にまとめて聞く"],
+    ["連絡がつく時間帯を、相手に伝えている","連絡がつく時間帯を、相手に伝える"]],
+  "途中の報告": [
+    ["作業の途中で、聞かれる前に進み具合を一度伝えている","作業の途中で、聞かれる前に進み具合を一度伝える"],
+    ["迷った所は、自分で決めてしまわずに「AとBどちらがよいですか」と聞いている","迷った所を、自分で決めてしまわずに「AとBどちらがよいですか」と聞く"],
+    ["遅れそうな時は、分かった時点ですぐに伝えている","遅れそうな時に、分かった時点ですぐに伝える"]],
+  "期限の前の納品": [
+    ["期限の当日ではなく、前日までに出せるように動いている","期限の当日ではなく、前日までに出す"],
+    ["出す前に、頼まれたことが全部入っているかを見直している","出す前に、頼まれたことが全部入っているかを見直す"],
+    ["納品の時に、何をどこに置いたかを短く書き添えている","納品の時に、何をどこに置いたかを短く書き添える"],
+    ["直しを頼まれた時に、嫌な顔をせずに「ありがとうございます」と受けている","直しを頼まれた時に、「ありがとうございます」と受ける"]],
+  "終わった後の次の提案": [
+    ["終わった時に、お礼と「またお手伝いできることがあれば」の一言を送っている","終わった時に、お礼と「またお手伝いできることがあれば」の一言を送る"],
+    ["作業の中で気づいた「次にできそうなこと」を、1つだけ伝えている","作業の中で気づいた「次にできそうなこと」を、1つだけ伝える"],
+    ["相手が毎月くり返していそうな作業に、気づけている","相手が毎月くり返していそうな作業に気づく"]]
+};
+const $ = id => document.getElementById(id);
+let html = "";
+for (const [g, items] of Object.entries(ITEMS)) {
+  html += `<div class="group">${g}</div>`;
+  items.forEach(([t, todo]) => {
+    html += `<div class="task"><label class="main"><input type="checkbox" data-g="${g}" data-todo="${todo}"><span>${t}</span></label></div>`;
+  });
+}
+$("list").innerHTML = html;
+const boxes = [...document.querySelectorAll('#list input[type=checkbox]')];
+boxes.forEach(cb => cb.addEventListener("change", () => cb.closest(".task").classList.toggle("on", cb.checked)));
+let lineBody = "";
+function makeResult() {
+  const done = boxes.filter(b => b.checked), rest = boxes.filter(b => !b.checked);
+  const n = done.length;
+  $("count").textContent = n;
+  $("msg").textContent = n >= 11
+    ? "次も頼まれやすい動きができています。終わった後の提案を、毎回1つ続けてみてください。"
+    : n >= 6
+    ? "チェックがつかなかった中から、「受けた日の一言」と「途中の報告」を先に足してみてください。相手の安心がいちばん変わる所です。"
+    : "作業そのものより、やりとりの形を決めておくと楽になります。送る文をAIに作ってもらい、手元に置いておくのもおすすめです。";
+  const job = $("job").value.trim();
+  const restLines = rest.map(b => `・【${b.dataset.g}】${b.dataset.todo}`).join("\n");
+  const head =
+`わたしは、在宅で仕事を受けはじめたところです。
+1回きりで終わらず、次も頼まれるように、相手とのやりとりを整えたいです。
+${job ? "いま受けている仕事：" + job + "\n" : ""}`;
+  $("prompt").textContent = rest.length
+? head + `まだできていないことは、こちらです。
+
+${restLines}
+
+次の順番で、やさしい言葉で答えてください。
+1. この中から、相手の安心がいちばん変わる物を2つ選んで、理由を書いてください
+2. その2つについて、相手にそのまま送れる短い文を、それぞれ1つ作ってください（大げさな言葉は使わず、3〜4行で）
+3. 次に仕事を受けた日に送る、「お礼と、いつまでに何を出すか」の文のひな形を作ってください。わたしが埋める所は【　】で空けてください
+分からない所があれば、作る前に、わたしに2つまで質問してください。`
+: head + `受けた日の一言・途中の報告・期限の前の納品・終わった後の一言は、できています。
+
+次の順番で、やさしい言葉で答えてください。
+1. 仕事が終わった時に送る、お礼と「次にお手伝いできそうなこと」を1つ伝える文を作ってください（大げさな言葉は使わず、3〜4行で）
+2. 相手が毎月くり返していそうな作業に気づくために、作業の中で見ておくとよい所を3つ教えてください
+作る前に、どんな仕事だったかを、わたしに2つまで質問してください。`;
+  lineBody = `相談希望です。\n【受けたあとのチェックの結果】\nできていること：${n} / 13個` + (job ? `\n受けている仕事：${job}` : "") + (rest.length ? `\nまだの所：\n${rest.map(b => "・" + b.dataset.todo).join("\n")}` : "");
+  $("result").classList.remove("hidden");
+  $("result").scrollIntoView({behavior: "smooth"});
+}
+function copyRaw(t, done) {
+  const fb = () => { const a = document.createElement("textarea"); a.value = t; a.style.position = "fixed"; a.style.opacity = "0"; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); } catch (e) {} a.remove(); done(); };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(done, fb); else fb();
+}
+function copyText(btn, id, before, after) {
+  copyRaw($(id).textContent, () => { btn.textContent = after; setTimeout(() => btn.textContent = before, 2200); });
+}
+function copyLine(btn) {
+  copyRaw(lineBody, () => { btn.textContent = "コピーしました。LINEに貼ってください"; setTimeout(() => btn.textContent = "送る文をコピーする", 2200); });
+}
+const LINE_ID = "@860bacgm";
+function sendLine() {
+  window.open("https://line.me/R/oaMessage/" + encodeURIComponent(LINE_ID) + "/?" + encodeURIComponent(lineBody), "_blank", "noopener");
+}
 </script>
 <footer class="th-foot"><span class="en">Chiho</span><p>公式LINE「ちほ」のプレゼントのページです</p><p><a href="https://chiho-note.com/">ブログ「ちほのおうち仕事ノート」</a></p></footer></body>
 </html>

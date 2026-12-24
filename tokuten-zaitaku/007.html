@@ -1,53 +1,60 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>小さな仕事の記録表</title>
 <style>
-:root{--c:#E08A95;--t:#fcf3f4;--t2:#f6dcdf;--ink:#1f2328;--sub:#5b6168;--line:#e3e5e8}
-*{box-sizing:border-box}html,body{margin:0}
-body{background:#f6f7f8;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif;line-height:1.85;-webkit-text-size-adjust:100%}
-.wrap{max-width:860px;margin:0 auto;padding:20px 16px 48px}
-.top{background:linear-gradient(135deg,var(--t),#fff);border:1px solid var(--t2);border-radius:18px;padding:22px 20px;margin:0 0 18px}
-.kk{display:inline-block;background:var(--c);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:2px 12px;margin:0 0 8px}
-.top h1{font-size:24px;line-height:1.45;margin:0}
-.hook{font-weight:800;color:var(--c);margin:6px 0 0}
-.scope{font-size:14px;color:var(--sub);margin:6px 0 0}
-.benefit{margin:10px 0 0;font-weight:700}
-.card{background:#fff;border-radius:16px;box-shadow:0 1px 10px rgba(0,0,0,.05);padding:22px 20px}
-h2{font-size:21px;line-height:1.45;margin:28px 0 10px;padding:0 0 6px;border-bottom:3px solid var(--t2)}
-h3{font-size:18px;margin:22px 0 8px}h4,h5{font-size:16px;margin:18px 0 6px}
-p{margin:10px 0}.card>:first-child{margin-top:0}
-.lst{padding-left:1.4em;margin:8px 0}.lst li{margin:4px 0}
-.ck{list-style:none;margin-left:-1.4em}.ck label{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer}
-.ck input{width:20px;height:20px;flex:0 0 20px;margin:4px 0 0;accent-color:var(--c)}
-.ck label.on{border-color:var(--c);background:var(--t)}
-.ckcount{pointer-events:none;position:sticky;bottom:10px;background:var(--c);color:#fff;font-weight:800;border-radius:999px;padding:8px 16px;text-align:center;margin:16px auto 0;max-width:280px}
-.copybox{position:relative;margin:12px 0}.copybox pre{background:#1f2328;color:#f4f4f4;border-radius:12px;padding:46px 14px 14px;white-space:pre-wrap;word-break:break-word;font-size:14px;line-height:1.7;margin:0;max-height:520px;overflow:auto}
-.cp{position:absolute;top:8px;right:8px;background:var(--c);color:#fff;border:0;border-radius:8px;padding:5px 12px;font-weight:700;cursor:pointer;font-family:inherit}
-code{background:var(--t);border-radius:4px;padding:1px 4px;font-size:.92em}
-blockquote{margin:12px 0;padding:10px 14px;border-left:5px solid var(--c);background:var(--t);border-radius:0 10px 10px 0}
-.tbl{overflow-x:auto;margin:12px 0}.sheet td{min-width:110px;height:44px;background:#fffdfb}.sheet td:focus{outline:2px solid var(--c);outline-offset:-2px}.sheet-note{font-size:13px;color:var(--sub)}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:var(--t)}
-figure{margin:14px 0}img{max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}figcaption{font-size:13px;color:var(--sub)}
-hr{border:0;border-top:1px dashed var(--line);margin:22px 0}
-.btn{display:block;width:100%;max-width:360px;margin:16px auto 0;background:var(--c);color:#fff;border:0;border-radius:12px;padding:12px 16px;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit;text-align:center;text-decoration:none}
-.slides{display:grid;gap:18px}
-.slide{background:#fff;border-radius:14px;box-shadow:0 1px 10px rgba(0,0,0,.07);aspect-ratio:16/9;display:flex;border-top:8px solid var(--c)}
-.sl-in{padding:22px 26px;width:100%}.slide h2{border:0;margin:0 0 10px;padding:0;font-size:22px}
-.sl-n,.sl-k{margin:0;font-size:13px;font-weight:800;color:var(--c)}
-.slide.cover{background:linear-gradient(135deg,var(--t),#fff);align-items:center}.slide.cover h2{font-size:28px}
-.back{display:inline-block;margin:0 0 12px;color:var(--sub);font-size:14px;text-decoration:none}
-.foot{text-align:center;font-size:12px;color:var(--sub);margin:24px 0 0}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
-.it{display:block;background:#fff;border-radius:14px;box-shadow:0 1px 8px rgba(0,0,0,.06);padding:16px;color:inherit;text-decoration:none;border:2px solid transparent}
-.it:hover{border-color:var(--c)}.it .no{font-size:12px;font-weight:800;color:var(--c)}.it .fm{float:right;font-size:12px;background:var(--t);border-radius:999px;padding:0 10px}
-.it h3{margin:6px 0 4px;font-size:17px;line-height:1.5}.it p{margin:4px 0;font-size:13px;color:var(--sub)}
-.it.soon{opacity:.55}
-.scene{font-size:19px;margin:26px 0 12px}
-@media (max-width:639px){.slide{aspect-ratio:auto;min-height:200px}.sl-in{padding:18px}.slide h2{font-size:20px}.slide.cover h2{font-size:24px}}
-@media (min-width:640px){.top h1{font-size:28px}.card{padding:30px 34px}.slide h2{font-size:26px}}
-@media print{@page{margin:10mm}body{background:#fff}.wrap{max-width:none;padding:0}.back,.btn,.cp,.ckcount,.sheet-note{display:none}.slide{break-after:page;break-inside:avoid;box-shadow:none;border:1px solid #ccc;aspect-ratio:16/9}.card{box-shadow:none}.copybox pre{max-height:none;overflow:visible}}
+  :root{--pink:#E08A95;--pink-soft:#F6DDE0;--gold:#C9A077;--cream:#FBF6EE;--ink:#4A3F3A;--muted:#8C7F78;--line:#EADFD3;--white:#fff;--line-green:#06C755}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:"Hiragino Sans","Yu Gothic UI","Noto Sans JP",sans-serif;line-height:1.8}
+  .wrap{max-width:560px;margin:0 auto;padding:24px 18px 70px}
+  h1,h2,.mincho{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-weight:600;letter-spacing:.04em}
+  a.back{font-size:13px;color:var(--muted);text-decoration:none}
+  .eyebrow{font-size:12px;letter-spacing:.2em;color:var(--gold);margin-top:14px}
+  h1{font-size:24px;line-height:1.55;margin:6px 0 12px}
+  .hook{font-size:15px;color:var(--pink)}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:20px 18px;margin:16px 0}
+  .know{border-color:var(--gold)}
+  .know h2{font-size:16px;margin:0 0 8px;color:var(--gold)}
+  .know ul{margin:0;padding-left:1.2em;font-size:15px}
+  .meta{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+  .meta span{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 12px;color:var(--muted);background:var(--cream)}
+  h2.step{font-size:18px;margin:28px 0 4px}
+  .sub{font-size:13px;color:var(--muted);margin:0 0 6px}
+  .group{font-size:12px;letter-spacing:.15em;color:var(--gold);margin:18px 0 6px}
+  .task{background:var(--white);border:1px solid var(--line);border-radius:12px;margin:8px 0;transition:border-color .2s,background .2s}
+  .task.on{border-color:var(--pink);background:#FFF9FA}
+  .task label.main{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;cursor:pointer;font-size:15px}
+  .task input[type=checkbox]{width:20px;height:20px;accent-color:var(--pink);margin-top:3px;flex:none}
+  input[type=text],textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;font-family:inherit;font-size:15px;background:var(--white);color:var(--ink)}
+  textarea{min-height:70px}
+  .btn{display:block;width:100%;border:none;border-radius:999px;padding:15px;font-size:16px;text-align:center;text-decoration:none;background:var(--pink);color:#fff;cursor:pointer;font-family:inherit;letter-spacing:.06em;margin-top:12px}
+  .btn.line{background:var(--line-green)}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);font-size:14px;padding:11px}
+  .hidden{display:none}
+  .total{text-align:center;padding:6px 0}
+  .total .big{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:46px;line-height:1.1}
+  .total .small{font-size:13px;color:var(--muted)}
+  .total .msg{font-size:15px;text-align:left;margin:12px 0 0}
+  .prompt{background:var(--cream);border-radius:10px;padding:12px 14px;font-size:13px;white-space:pre-wrap;max-height:260px;overflow:auto;border:1px solid var(--line)}
+  ol.howto{padding-left:1.3em;font-size:14px;margin:8px 0}
+  .soudan h2{font-size:17px;margin:0 0 8px}
+  .note{font-size:12px;color:var(--muted)}
+  .foot{text-align:center;font-size:12px;color:var(--muted);margin-top:30px}
+
+  .hours{display:flex;padding:0 14px 12px;gap:6px;flex-wrap:wrap}
+  .hours button{border:1px solid var(--line);background:var(--white);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer;font-family:inherit;color:var(--ink)}
+  .hours button.sel{background:var(--pink);border-color:var(--pink);color:#fff}
+  .slot{padding:12px 14px 4px;font-size:15px}
+  .slot small{display:block;font-size:12px;color:var(--muted)}
+  .lab{font-size:13px;color:var(--muted);margin:12px 0 4px}
+  .rec{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;font-size:14px}
+  .rec div{flex:1}
+  .rec small{display:block;color:var(--muted);font-size:12px}
+  .rec button{flex:none;border:1px solid var(--line);background:var(--white);border-radius:999px;padding:3px 10px;font-size:12px;cursor:pointer;font-family:inherit;color:var(--muted)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center}
+  .two .big{font-size:38px}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Great+Vibes&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700&display=swap"><style>
 :root{--pink:#e08a95;--pink-deep:#bd5567;--pink-soft:#fbeef0;--gold:#c9a077;--gold-soft:#fbf3e9;--cream:#fdf9f7;--ink:#40353a;--ink-soft:#7a6e72;--line:#f1e2e4;
@@ -77,29 +84,129 @@ h2{border-bottom:0;padding:0}h2::after{content:"";display:block;width:46px;heigh
 </style></head>
 <body><header class="th-header"><div class="th-wrap"><a class="th-logo" href="./"><span class="en">Chiho's Present</span><span class="jp">公式LINEのプレゼント（在宅ワーク）</span></a><a class="th-pill" href="./">プレゼントの一覧</a></div></header>
 <div class="wrap">
-<a class="back" href="index.html">← 特典の一覧へ</a>
-<header class="top"><span class="kk">特典 No.7・シート</span><h1>小さな仕事の記録表</h1><p class="hook">【小さな仕事も、次の応募の「実績」にする】</p><p class="scope">やった仕事の記録 / かかった時間 / 相手に言われたこと / 応募文に書く一文</p><p class="benefit">「実績がない」で応募をためらわず、やった分だけ書けることが増えていく</p></header>
-<main class="card"><p>「実績がないから応募できない」と思っていませんか。<br>でも、実績は大きな仕事だけではありません。小さな仕事や、家のことでやった作業も、書き方しだいで次の応募に書けることになります。<br>この表は、やったことをその日のうちに1行書いておき、応募文に使える一文に変えるためのものです。</p>
-<h3>使い方</h3>
-<ol class="lst"><li>仕事や作業をしたら、その日のうちに表に1行書きます</li><li>かかった時間と、相手に言われたことも書いておきます</li><li>最後の欄に、応募文に書く一文をAIと一緒に作ります</li><li>応募する時は、この表から募集に合う行を選んで使います</li></ol>
-<h3>書く時のコツ</h3>
-<ul class="lst"><li><strong>小さなことも書く</strong>：表の入力・写真の整理・連絡のまとめ役なども、立派な記録です</li><li><strong>言われたことはそのまま書く</strong>：「早くて助かりました」のような一言は、応募文でいちばん信じてもらえる材料になります</li><li><strong>応募文の一文はAIに頼む</strong>：「この記録を、在宅の仕事の応募文に書く一文にしてください」と貼ると、たたきが作れます</li></ul><p class="sheet-note">表の欄をクリックすると、そのまま書きこめます。書いた内容は「表をダウンロード」で保存できます。</p><div class="tbl sheet"><table><thead><tr><th>日付</th><th>やった仕事・作業</th><th>かかった時間</th><th>相手に言われたこと</th><th>応募文に書く一文</th></tr></thead><tbody><tr><td contenteditable="true" spellcheck="false">例：12月の初め</td><td contenteditable="true" spellcheck="false">学校の役員の連絡を表にまとめた</td><td contenteditable="true" spellcheck="false">1時間</td><td contenteditable="true" spellcheck="false">見やすくて助かった</td><td contenteditable="true" spellcheck="false">表にまとめて共有する作業を、頼まれて担当しました</td></tr><tr><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr><tr><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td><td contenteditable="true" spellcheck="false"></td></tr></tbody></table></div><button type="button" class="btn" id="csvdl" data-name="小さな仕事の記録表.csv">表をダウンロード（CSV）</button><h3>続けるコツ</h3>
-<p>記録は、スマホでも書ける場所に1つだけ置いておくと続けやすいと思います。<br>書いた行が増えてくると、「AIの相棒に渡すわたしのメモ」の「できること・やったこと」にも、そのまま足していけます。</p>
-<h3>次の一歩</h3>
-<p>今日は、この1か月でやったことを思い出して、1行だけ書いてみてください。家のことや、頼まれたことでも大丈夫です。<br>在宅の裏方の仕事を、応募から「来月もお願いします」まで一緒に進めたい人は、30分の無料相談で今の状態を一緒に見られます。公式LINEで「相談希望」と送ってください。</p></main>
-<p class="foot">ちほ</p>
+  <a class="back" href="index.html">← 特典の一覧へ</a>
+  <div class="eyebrow">登録特典 No.7</div>
+  <h1>小さな仕事の記録表</h1>
+  <div class="hook">小さな仕事も、次の応募の「実績」にする</div>
+
+  <div class="card know">
+    <h2>これをやると分かること</h2>
+    <ul>
+      <li>小さな仕事や、家のことでやった作業も、記録になること</li>
+      <li>その記録を、応募文に書ける一文に変える方法（AIが作ります）</li>
+      <li>次の応募で、どの記録を使うとよいか</li>
+    </ul>
+    <div class="meta"><span>かかる時間：1つ1分</span><span>このスマホ・パソコンに残ります</span></div>
+  </div>
+
+  <p class="sub" style="font-size:14px;color:var(--ink)">「実績がないから応募できない」と思っていませんか。実績は大きな仕事だけではありません。小さな仕事や、家のことでやった作業も、書き方しだいで次の応募に書けることになります。</p>
+
+  <h2 class="step mincho">1. やったことを1つ書く</h2>
+  <p class="sub">表の入力・写真の整理・連絡のまとめ役なども、立派な記録です。この1か月でやったことを思い出して、1つ書いてみてください。</p>
+  <div class="lab">やった仕事・作業</div>
+  <input type="text" id="what" placeholder="例：学校の役員の連絡を表にまとめた">
+  <div class="lab">かかった時間</div>
+  <div class="task"><div class="hours" id="time" style="padding-top:12px"></div></div>
+  <div class="lab">相手に言われたこと（あれば、そのままの言葉で）</div>
+  <input type="text" id="said" placeholder="例：見やすくて助かった">
+  <button class="btn" onclick="addRec()">記録に足す</button>
+  <p class="note" style="text-align:center">書いた記録は、この端末の中だけに残ります。どこにも送られません。</p>
+
+  <h2 class="step mincho">2. わたしの記録</h2>
+  <div id="recs"></div>
+  <button class="btn ghost hidden" id="csvBtn" onclick="dl()">記録をダウンロードする（表）</button>
+
+  <div id="result" class="hidden">
+    <div class="card">
+      <h2 class="mincho" style="font-size:17px;margin:0 0 6px">3. 応募文の一文を、AIに作ってもらう</h2>
+      <p class="sub">記録から、AIに頼む文（プロンプト）を作りました。貼るだけで、それぞれの記録を応募文に書ける一文にしてくれます。応募したい仕事が決まっていれば、下に書いてください。</p>
+      <input type="text" id="job" placeholder="例：SNSの投稿づくりのお手伝い（書かなくても大丈夫）" oninput="makePrompt()">
+      <ol class="howto">
+        <li>下のボタンで、文をコピーします</li>
+        <li>ChatGPT（無料でも使えます）を開いて、入力欄に貼って送ります</li>
+        <li>AIから質問が来たら、思ったとおりに答えます</li>
+      </ol>
+      <div class="prompt" id="prompt"></div>
+      <button class="btn" onclick="copyText(this,'prompt','プロンプトをコピーする','コピーしました。ChatGPTに貼ってください')">プロンプトをコピーする</button>
+      <a class="btn ghost" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPTを開く</a>
+      <p class="note">「早くて助かりました」のような一言は、応募文でいちばん信じてもらえる材料になります。AIが作った文は、やっていないことが足されていないかを見てから使ってください。</p>
+    </div>
+
+    <div class="card soudan">
+      <h2 class="mincho">ひとりで進めにくい時は</h2>
+      <p class="sub" style="font-size:14px;color:var(--ink)">在宅の裏方の仕事を、応募から「来月もお願いします」まで一緒に進めたい人は、30分の無料相談で今の状態を一緒に見られます。この結果を公式LINEに送っていただくと、相談の前に目を通しておきます。</p>
+      <button class="btn line" onclick="sendLine()">結果を公式LINEに送る（相談希望）</button>
+      <button class="btn ghost" onclick="copyLine(this)">送る文をコピーする</button>
+    </div>
+  </div>
+
+  <div class="foot">ちほ</div>
 </div>
 <script>
-document.querySelectorAll('.cp').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.t).textContent;var done=function(){b.textContent='コピーしました';setTimeout(function(){b.textContent='コピー'},1800)};
- var fb=function(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();done()};
- if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,fb)}else{fb()}})});
-(function(){var cs=document.querySelectorAll('.ck input');if(!cs.length)return;var c=document.createElement('div');c.className='ckcount';document.querySelector('.card').appendChild(c);
- var up=function(){var n=0;cs.forEach(function(x){x.parentNode.className=x.checked?'on':'';if(x.checked)n++});c.textContent=n+' / '+cs.length+' 個チェック'};cs.forEach(function(x){x.addEventListener('change',up)});up()})();
-(function(){var tb=document.querySelector('.sheet table');if(!tb)return;var cells=[].slice.call(tb.querySelectorAll('td'));var key='sheet:'+location.pathname;
- try{var sv=JSON.parse(localStorage.getItem(key)||'null');if(Array.isArray(sv)&&sv.length===cells.length)cells.forEach(function(c,i){c.textContent=sv[i]})}catch(e){}
- tb.addEventListener('input',function(){try{localStorage.setItem(key,JSON.stringify(cells.map(function(c){return c.innerText})))}catch(e){}})})();
-(function(){var b=document.getElementById('csvdl');if(!b)return;b.addEventListener('click',function(){var tb=document.querySelector('.sheet table');var q=function(x){return '"'+String(x).replace(/\r?\n/g,' ').replace(/"/g,'""')+'"'};
- var t=[].slice.call(tb.rows).map(function(r){return [].slice.call(r.cells).map(function(c){return q(c.innerText.trim())}).join(',')}).join('\r\n');var bl=new Blob(['\ufeff'+t],{type:'text/csv;charset=utf-8'});var u=URL.createObjectURL(bl);var a=document.createElement('a');a.href=u;a.download=b.dataset.name||'表.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},3000)})})();
+const $ = id => document.getElementById(id);
+let lineBody = "";
+const TIMES = ["30分くらい","1時間くらい","2〜3時間","半日以上"];
+const KEY = "kiroku:chiho-zaitaku";
+let time = TIMES[1], recs = [], last = null;
+try { const sv = JSON.parse(localStorage.getItem(KEY) || "[]"); if (Array.isArray(sv)) recs = sv; } catch (e) {}
+$("time").innerHTML = TIMES.map(t => `<button type="button" class="${t === time ? "sel" : ""}">${t}</button>`).join("");
+document.querySelectorAll("#time button").forEach(b => b.addEventListener("click", () => {
+  b.parentNode.querySelectorAll("button").forEach(x => x.classList.remove("sel")); b.classList.add("sel"); time = b.textContent;
+}));
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function save() { try { localStorage.setItem(KEY, JSON.stringify(recs)); } catch (e) {} }
+function today() { const d = new Date(); return (d.getMonth() + 1) + "月" + d.getDate() + "日"; }
+function addRec() {
+  const w = $("what").value.trim(); if (!w) { $("what").focus(); return; }
+  recs.push({d: today(), w, t: time, s: $("said").value.trim()}); last = null;
+  $("what").value = ""; $("said").value = ""; save(); draw();
+}
+function del(i) { last = {i, r: recs[i]}; recs.splice(i, 1); save(); draw(); }
+function undo() { if (!last) return; recs.splice(last.i, 0, last.r); last = null; save(); draw(); }
+function draw() {
+  $("recs").innerHTML = (recs.length ? recs.map((r, i) => `<div class="task on"><div class="rec"><div>${esc(r.w)}<small>${esc(r.d)}・${esc(r.t)}${r.s ? "・言われたこと：" + esc(r.s) : ""}</small></div><button type="button" onclick="del(${i})">外す</button></div></div>`).join("") : `<p class="sub">まだ記録がありません。上の欄に1つ書いて「記録に足す」を押してください。</p>`)
+    + (last ? `<button class="btn ghost" onclick="undo()">↺ 外した記録を戻す</button>` : "");
+  $("csvBtn").classList.toggle("hidden", !recs.length);
+  $("result").classList.toggle("hidden", !recs.length);
+  if (recs.length) makePrompt();
+}
+function makePrompt() {
+  const job = $("job").value.trim();
+  const lines = recs.map(r => `・${r.w}（${r.t}）` + (r.s ? `／相手に言われたこと：「${r.s}」` : "")).join("\n");
+  $("prompt").textContent =
+`わたしは、在宅の仕事に応募しようとしています。
+大きな実績はまだありませんが、やってきたことの記録があります。
+${job ? "応募したい仕事：" + job + "\n" : ""}
+${lines}
+
+次の順番で、やさしい言葉で答えてください。
+1. それぞれの記録を、応募文に書ける一文にしてください。大げさにせず、やったことだけを書いてください
+2. 相手に言われたことがある記録は、その言葉を生かしてください
+3. ${job ? "応募したい仕事に、いちばん合う記録を1つ選んで、理由を書いてください" : "在宅の裏方の仕事（入力・資料づくり・連絡のまとめなど）の応募で、いちばん使いやすい記録を1つ選んで、理由を書いてください"}
+わたしがやっていないことは、足さないでください。分からない所があれば、作る前に、わたしに2つまで質問してください。`;
+  lineBody = `相談希望です。\n【小さな仕事の記録】\n${recs.map(r => "・" + r.w + "（" + r.t + "）").join("\n")}` + (job ? `\n応募したい仕事：${job}` : "");
+}
+function dl() {
+  const q = x => '"' + String(x).replace(/\r?\n/g, " ").replace(/"/g, '""') + '"';
+  const t = [["日付","やった仕事・作業","かかった時間","相手に言われたこと"]].concat(recs.map(r => [r.d, r.w, r.t, r.s])).map(r => r.map(q).join(",")).join("\r\n");
+  const u = URL.createObjectURL(new Blob(["\ufeff" + t], {type: "text/csv;charset=utf-8"}));
+  const a = document.createElement("a"); a.href = u; a.download = "小さな仕事の記録.csv"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 3000);
+}
+draw();
+function copyRaw(t, done) {
+  const fb = () => { const a = document.createElement("textarea"); a.value = t; a.style.position = "fixed"; a.style.opacity = "0"; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); } catch (e) {} a.remove(); done(); };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(done, fb); else fb();
+}
+function copyText(btn, id, before, after) {
+  copyRaw($(id).textContent, () => { btn.textContent = after; setTimeout(() => btn.textContent = before, 2200); });
+}
+function copyLine(btn) {
+  copyRaw(lineBody, () => { btn.textContent = "コピーしました。LINEに貼ってください"; setTimeout(() => btn.textContent = "送る文をコピーする", 2200); });
+}
+const LINE_ID = "@860bacgm";
+function sendLine() {
+  window.open("https://line.me/R/oaMessage/" + encodeURIComponent(LINE_ID) + "/?" + encodeURIComponent(lineBody), "_blank", "noopener");
+}
 </script>
 <footer class="th-foot"><span class="en">Chiho</span><p>公式LINE「ちほ」のプレゼントのページです</p><p><a href="https://chiho-note.com/">ブログ「ちほのおうち仕事ノート」</a></p></footer></body>
 </html>
